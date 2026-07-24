@@ -71,7 +71,9 @@ return {
       n = {
         -- second key is the lefthand side of the map
 
-        ["<Leader>W"] = { ":wa<CR>", desc = "Save All" },
+        ["<Leader>W"] = { ":wa<CR>", desc = "Save all" },
+        ["<Leader>M"] = { ":!mdbook build<cr>", desc = "Build mdBook" },
+        ["<Leader>L"] = { ":!pdflatex %<cr>", desc = "Compile LaTeX" },
         -- navigate buffer tabs
         ["]b"] = { function() require("astrocore.buffer").nav(vim.v.count1) end, desc = "Next buffer" },
         ["[b"] = { function() require("astrocore.buffer").nav(-vim.v.count1) end, desc = "Previous buffer" },
@@ -96,7 +98,7 @@ return {
       },
       i = {
         -- Map Ctrl+i to open a new line below from Insert mode
-        ["<C-i>"] = { "<C-o>o", desc = "Continue on next line" },
+        -- ["<C-i>"] = { "<C-o>o", desc = "Continue on next line" },
       },
       t = {},
     },

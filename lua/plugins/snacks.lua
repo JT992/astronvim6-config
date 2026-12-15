@@ -1,35 +1,14 @@
---- banners:
-
-local BANNER_ASTRONVIM = {
-  " █████  ███████ ████████ ██████   ██████ ",
-  "██   ██ ██         ██    ██   ██ ██    ██",
-  "███████ ███████    ██    ██████  ██    ██",
-  "██   ██      ██    ██    ██   ██ ██    ██",
-  "██   ██ ███████    ██    ██   ██  ██████ ",
-  "",
-  "███    ██ ██    ██ ██ ███    ███",
-  "████   ██ ██    ██ ██ ████  ████",
-  "██ ██  ██ ██    ██ ██ ██ ████ ██",
-  "██  ██ ██  ██  ██  ██ ██  ██  ██",
-  "██   ████   ████   ██ ██      ██",
-}
-
-local BANNER_INFINITE_GAMING = {
-  "██ ███    ██ ███████ ██ ███    ██ ██ ████████ ███████",
-  "██ ████   ██ ██      ██ ████   ██ ██    ██    ██     ",
-  "██ ██ ██  ██ ███████ ██ ██ ██  ██ ██    ██    ███████",
-  "██ ██  ██ ██ ██      ██ ██  ██ ██ ██    ██    ██     ",
-  "██ ██   ████ ██      ██ ██   ████ ██    ██    ███████",
-  "",
-  "███████  █████  ███    ███ ██ ███    ██ ███████",
-  "██      ██   ██ ████  ████ ██ ████   ██ ██     ",
-  "██  ███ ███████ ██ ████ ██ ██ ██ ██  ██ ██  ███",
-  "██   ██ ██   ██ ██  ██  ██ ██ ██  ██ ██ ██   ██",
-  "███████ ██   ██ ██      ██ ██ ██   ████ ███████",
-}
+math.randomseed(os.time())
 
 --- set your banner here:
-local HEADER = BANNER_INFINITE_GAMING
+local BANNER_FILE = "infinite-gaming"
+local BANNER_PATH = string.gsub(debug.getinfo(1).source, "snacks.lua", "banners/" .. BANNER_FILE .. ".txt")
+BANNER_PATH = string.gsub(BANNER_PATH, "@", "")
+
+local HEADER = {}
+for line in io.lines(BANNER_PATH) do
+  table.insert(HEADER, line)
+end
 
 table.insert(HEADER, "\n")
 
@@ -46,7 +25,6 @@ for line in io.lines(SPLASHES_PATH) do
 end
 
 --- this will set a random splash on load
-math.randomseed(os.time())
 local SPLASH = SPLASHES[math.random(#SPLASHES)]
 
 --- or comment that out and set the splash here (good for checking formatting)

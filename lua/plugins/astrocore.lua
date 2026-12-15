@@ -74,6 +74,8 @@ return {
         ["<Leader>W"] = { ":wa<CR>", desc = "Save all" },
         ["<Leader>M"] = { ":!mdbook build<cr>", desc = "Build mdBook" },
         ["<Leader>L"] = { ":!pdflatex %<cr>", desc = "Compile LaTeX" },
+        ["<Leader>T"] = { ":!typst c %<cr>", desc = "Compile Typst" },
+
         -- navigate buffer tabs
         ["]b"] = { function() require("astrocore.buffer").nav(vim.v.count1) end, desc = "Next buffer" },
         ["[b"] = { function() require("astrocore.buffer").nav(-vim.v.count1) end, desc = "Previous buffer" },

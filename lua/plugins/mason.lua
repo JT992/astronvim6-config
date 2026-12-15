@@ -23,6 +23,7 @@ return {
 
         -- artran config
         "rust-analyzer",
+        "asm-lsp",
       },
     },
   },

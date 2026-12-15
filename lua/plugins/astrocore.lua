@@ -94,6 +94,10 @@ return {
         -- this is useful for naming menus
         ["<Leader>b"] = { desc = "Buffers" },
 
+        ["<Leader>uk"] = { desc = "Change language" },
+        ["<Leader>uke"] = { ":setlocal spell spelllang=en<CR>", desc = "English - UK" },
+        ["<Leader>ukt"] = { ':setlocal spell spelllang=tok spellcapcheck=""<CR>', desc = "toki pona" },
+
         ["<Leader>lc"] = { ":Copilot! attach<CR>", desc = "Copilot attach" },
         -- setting a mapping to false will disable it
         -- ["<C-S>"] = false,

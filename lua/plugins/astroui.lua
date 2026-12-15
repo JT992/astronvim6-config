@@ -18,6 +18,9 @@ return {
       astrodark = { -- a table of overrides/changes when applying the astrotheme theme
         Normal = { bg = "#111111" },
       },
+      astrolight = { -- a table of overrides/changes when applying the astrotheme theme
+        Normal = { bg = "#eeeeee", fg = "#111111" },
+      },
     },
     -- Icons can be configured throughout the interface
     icons = {
